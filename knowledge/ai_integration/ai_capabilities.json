@@ -1,0 +1,36 @@
+{
+  "entity_id": "ai_capabilities",
+  "entity_name": "AI能力",
+  "description": "LQM框架集成的人工智能能力模块",
+  "contains": [
+    {
+      "relation_type": "包含",
+      "target_entity": "intelligent_data_processing",
+      "target_name": "智能数据处理"
+    },
+    {
+      "relation_type": "包含",
+      "target_entity": "knowledge_extraction",
+      "target_name": "知识抽取"
+    },
+    {
+      "relation_type": "包含",
+      "target_entity": "semantic_understanding",
+      "target_name": "语义理解"
+    }
+  ],
+  "capability_matrix": {
+    "intelligent_data_processing": {
+      "uses": ["LLM自动化清洗", "多模态融合"],
+      "provides": ["质量评估", "数据标准化"]
+    },
+    "knowledge_extraction": {
+      "based_on": ["实体识别", "关系抽取"],
+      "generates": ["三元组结构", "知识图谱"]
+    },
+    "semantic_understanding": {
+      "capabilities": ["意图识别", "实体链接", "上下文理解"],
+      "applications": ["智能问答", "自动文档生成"]
+    }
+  }
+}

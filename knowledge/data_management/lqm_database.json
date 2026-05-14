@@ -1,0 +1,38 @@
+{
+  "entity_id": "lqm_database",
+  "entity_name": "LQM数据库",
+  "description": "LQM微服务框架专用的轻量级数据库，支持高效的数据存储和查询",
+  "supports": [
+    {
+      "relation_type": "支持",
+      "target_entity": "lightweight_storage",
+      "target_name": "轻量级存储引擎"
+    },
+    {
+      "relation_type": "提供",
+      "target_entity": "acid_transaction",
+      "target_name": "ACID事务"
+    },
+    {
+      "relation_type": "优化",
+      "target_entity": "read_write_split",
+      "target_name": "读写分离"
+    }
+  ],
+  "features": {
+    "storage_engine": "SQLite/MySQL",
+    "transaction_support": "ACID",
+    "query_optimization": "索引优化/查询缓存",
+    "scalability": "读写分离/分库分表",
+    "backup_strategy": "定期备份/增量备份"
+  },
+  "configuration": {
+    "connection_pool": {
+      "min_connections": 5,
+      "max_connections": 50,
+      "idle_timeout": 300
+    },
+    "query_timeout": 30,
+    "max_retries": 3
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "entity_id": "relation_types_definition",
+  "entity_name": "关系类型定义",
+  "description": "知识图谱中所有关系类型的定义",
+  "relation_types": {
+    "服务-数据库": {
+      "relation_id": "service_database",
+      "source_type": "微服务",
+      "target_type": "数据库",
+      "properties": ["读写操作", "事务管理", "连接池使用", "访问频率", "响应时间"]
+    },
+    "服务-API": {
+      "relation_id": "service_api",
+      "source_type": "微服务",
+      "target_type": "API",
+      "properties": ["调用频率", "响应时间", "错误率", "平均延迟", "调用成功率"]
+    },
+    "知识-服务": {
+      "relation_id": "knowledge_service",
+      "source_type": "知识图谱",
+      "target_type": "微服务",
+      "properties": ["知识查询", "决策支持", "推荐生成", "查询频率", "准确率"]
+    },
+    "监控-服务": {
+      "relation_id": "monitoring_service",
+      "source_type": "监控指标",
+      "target_type": "微服务",
+      "properties": ["健康检查", "性能监控", "异常检测", "告警次数", "恢复时间"]
+    }
+  }
+}

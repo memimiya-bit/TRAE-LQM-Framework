@@ -1,0 +1,32 @@
+{
+  "entity_id": "entity_types_definition",
+  "entity_name": "实体类型定义",
+  "description": "知识图谱中所有实体类型的定义",
+  "entity_types": {
+    "微服务": {
+      "entity_id": "microservice",
+      "attributes": ["服务ID", "服务名称", "版本号", "端点地址", "所属团队", "状态", "创建时间"],
+      "relationships": ["依赖", "调用", "部署于", "监控于"]
+    },
+    "数据库": {
+      "entity_id": "database",
+      "attributes": ["数据库类型", "存储容量", "连接池配置", "备份策略", "主机地址", "端口", "用户名"],
+      "relationships": ["存储", "被依赖", "备份至"]
+    },
+    "知识图谱": {
+      "entity_id": "knowledge_graph",
+      "attributes": ["图谱ID", "本体定义", "实体数量", "关系类型", "创建时间", "更新时间"],
+      "relationships": ["支撑", "存储于", "关联"]
+    },
+    "API": {
+      "entity_id": "api",
+      "attributes": ["API路径", "请求方法", "响应格式", "鉴权方式", "版本号", "所属服务"],
+      "relationships": ["暴露", "被调用", "定义于"]
+    },
+    "监控指标": {
+      "entity_id": "monitoring_metric",
+      "attributes": ["指标名称", "采集频率", "告警阈值", "历史数据", "所属服务", "单位"],
+      "relationships": ["监控", "关联", "触发"]
+    }
+  }
+}

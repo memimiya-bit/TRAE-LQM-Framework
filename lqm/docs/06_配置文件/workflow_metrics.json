@@ -1,0 +1,58 @@
+{
+  "version": "1.0",
+  "description": "工作流度量指标数据库",
+  "last_updated": "2026-05-11",
+  "metrics": {
+    "cycle_time": {
+      "description": "迭代周期时间",
+      "unit": "hours",
+      "baseline": 168,
+      "target": 120,
+      "current": null
+    },
+    "success_rate": {
+      "description": "工作流成功率",
+      "unit": "percentage",
+      "baseline": 85,
+      "target": 99,
+      "current": null
+    },
+    "automation_rate": {
+      "description": "自动化率",
+      "unit": "percentage",
+      "baseline": 50,
+      "target": 95,
+      "current": null
+    },
+    "skill_reuse_rate": {
+      "description": "技能复用率",
+      "unit": "percentage",
+      "baseline": 30,
+      "target": 100,
+      "current": null
+    },
+    "active_instances": {
+      "description": "活跃工作流实例数",
+      "unit": "count",
+      "baseline": 0,
+      "target": 10,
+      "current": 0
+    },
+    "completed_instances": {
+      "description": "已完成工作流实例数",
+      "unit": "count",
+      "baseline": 0,
+      "target": 100,
+      "current": 0
+    }
+  },
+  "stage_metrics": {
+    "stage_1": {"avg_duration": null, "success_count": 0, "failure_count": 0},
+    "stage_2": {"avg_duration": null, "success_count": 0, "failure_count": 0},
+    "stage_3": {"avg_duration": null, "success_count": 0, "failure_count": 0},
+    "stage_4": {"avg_duration": null, "success_count": 0, "failure_count": 0},
+    "stage_5": {"avg_duration": null, "success_count": 0, "failure_count": 0},
+    "stage_6": {"avg_duration": null, "success_count": 0, "failure_count": 0},
+    "stage_7": {"avg_duration": null, "success_count": 0, "failure_count": 0}
+  }
+}

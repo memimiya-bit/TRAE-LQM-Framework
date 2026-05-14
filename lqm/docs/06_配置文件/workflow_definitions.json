@@ -1,0 +1,115 @@
+{
+  "version": "1.0",
+  "description": "工作流定义配置 - 数据驱动的核心配置",
+  "last_updated": "2026-05-11",
+  "workflows": {
+    "etl_iteration": {
+      "workflow_id": "wf_etl_iteration",
+      "name": "ETL技能库迭代工作流",
+      "description": "7步迭代流程的标准化工作流定义",
+      "version": "1.0.0",
+      "stages": [
+        {
+          "stage_id": "stage_1",
+          "name": "需求收集",
+          "order": 1,
+          "roles": ["system-manager", "business", "expert-biz-doctor"],
+          "skills_required": ["skill_biz_diagnosis", "skill_biz_process"],
+          "duration_hours": 24,
+          "tasks": [
+            {"task_id": "t1_1", "name": "收集用户反馈", "role": "business", "skill": "skill_biz_process"},
+            {"task_id": "t1_2", "name": "评审业务需求", "role": "expert-biz-doctor", "skill": "skill_biz_diagnosis"},
+            {"task_id": "t1_3", "name": "识别技术债", "role": "tech-expert", "skill": "skill_code_review"}
+          ]
+        },
+        {
+          "stage_id": "stage_2",
+          "name": "技能设计",
+          "order": 2,
+          "roles": ["tech-expert", "skill-manager"],
+          "skills_required": ["skill_registry", "skill_arch_design"],
+          "duration_hours": 48,
+          "tasks": [
+            {"task_id": "t2_1", "name": "设计评审会", "role": "tech-expert", "skill": "skill_arch_design"},
+            {"task_id": "t2_2", "name": "技能元数据设计", "role": "skill-manager", "skill": "skill_registry"},
+            {"task_id": "t2_3", "name": "依赖关系分析", "role": "skill-manager", "skill": "skill_dependency_analysis"}
+          ]
+        },
+        {
+          "stage_id": "stage_3",
+          "name": "技能开发",
+          "order": 3,
+          "roles": ["developer", "data-scientist"],
+          "skills_required": ["skill_development", "skill_data_processing"],
+          "duration_hours": 72,
+          "tasks": [
+            {"task_id": "t3_1", "name": "代码实现", "role": "developer", "skill": "skill_development"},
+            {"task_id": "t3_2", "name": "数据处理模块", "role": "data-scientist", "skill": "skill_data_processing"},
+            {"task_id": "t3_3", "name": "单元测试", "role": "developer", "skill": "skill_test_execution"}
+          ]
+        },
+        {
+          "stage_id": "stage_4",
+          "name": "技能测试",
+          "order": 4,
+          "roles": ["qa", "master-mentor"],
+          "skills_required": ["skill_test_execution", "skill_quality_standard"],
+          "duration_hours": 24,
+          "tasks": [
+            {"task_id": "t4_1", "name": "功能测试", "role": "qa", "skill": "skill_test_execution"},
+            {"task_id": "t4_2", "name": "质量标准检查", "role": "master-mentor", "skill": "skill_quality_standard"},
+            {"task_id": "t4_3", "name": "知识质量审核", "role": "master-mentor", "skill": "skill_knowledge_audit"}
+          ]
+        },
+        {
+          "stage_id": "stage_5",
+          "name": "技能注册",
+          "order": 5,
+          "roles": ["skill-manager"],
+          "skills_required": ["skill_registry", "skill_version_control"],
+          "duration_hours": 8,
+          "tasks": [
+            {"task_id": "t5_1", "name": "元数据填充", "role": "skill-manager", "skill": "skill_registry"},
+            {"task_id": "t5_2", "name": "版本标记", "role": "skill-manager", "skill": "skill_version_control"},
+            {"task_id": "t5_3", "name": "分类标记", "role": "skill-manager", "skill": "skill_registry"}
+          ]
+        },
+        {
+          "stage_id": "stage_6",
+          "name": "技能发布",
+          "order": 6,
+          "roles": ["devops", "skill-manager"],
+          "skills_required": ["skill_cicd", "skill_infra_management"],
+          "duration_hours": 16,
+          "tasks": [
+            {"task_id": "t6_1", "name": "预发布验证", "role": "devops", "skill": "skill_cicd"},
+            {"task_id": "t6_2", "name": "灰度发布", "role": "devops", "skill": "skill_cicd"},
+            {"task_id": "t6_3", "name": "全量发布", "role": "devops", "skill": "skill_infra_management"}
+          ]
+        },
+        {
+          "stage_id": "stage_7",
+          "name": "技能评估",
+          "order": 7,
+          "roles": ["analyst", "learning-hacker", "memory-butler"],
+          "skills_required": ["skill_data_analysis", "skill_fast_learning", "skill_memory_management"],
+          "duration_hours": 24,
+          "tasks": [
+            {"task_id": "t7_1", "name": "使用数据收集", "role": "analyst", "skill": "skill_data_analysis"},
+            {"task_id": "t7_2", "name": "质量评分", "role": "learning-hacker", "skill": "skill_fast_learning"},
+            {"task_id": "t7_3", "name": "记录上下文", "role": "memory-butler", "skill": "skill_memory_management"}
+          ]
+        }
+      ]
+    }
+  },
+  "stage_dependencies": {
+    "stage_1": [],
+    "stage_2": ["stage_1"],
+    "stage_3": ["stage_2"],
+    "stage_4": ["stage_3"],
+    "stage_5": ["stage_4"],
+    "stage_6": ["stage_5"],
+    "stage_7": ["stage_6"]
+  }
+}

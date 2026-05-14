@@ -1,0 +1,234 @@
+version: '3.8'
+services:
+  api-gateway:
+    image: trae-gateway:lqm-1.0
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      MCP_ENDPOINT: "mcp-service:8080"
+      RATE_LIMIT: "1000/second"
+      LOG_LEVEL: "info"
+    depends_on:
+      mcp-service:
+        condition: service_healthy
+      prometheus:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - lqm-network
+
+  order-service:
+    image: lqm-order-service:1.2
+    deploy:
+      replicas: 3
+      update_config:
+        parallelism: 1
+        delay: 10s
+      restart_policy:
+        condition: on-failure
+        max_attempts: 3
+    environment:
+      MCP_SERVER: "mcp-service"
+      SERVICE_MESH: "enabled"
+      DB_HOST: "mysql-service"
+      DB_PORT: "3306"
+      REDIS_HOST: "redis-service"
+      REDIS_PORT: "6379"
+    volumes:
+      - ./config:/app/config:ro
+    depends_on:
+      - mcp-service
+      - mysql-service
+      - redis-service
+    networks:
+      - lqm-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  product-service:
+    image: lqm-product-service:1.2
+    deploy:
+      replicas: 2
+    environment:
+      MCP_SERVER: "mcp-service"
+      SERVICE_MESH: "enabled"
+    depends_on:
+      - mcp-service
+    networks:
+      - lqm-network
+
+  user-service:
+    image: lqm-user-service:1.2
+    deploy:
+      replicas: 2
+    environment:
+      MCP_SERVER: "mcp-service"
+      SERVICE_MESH: "enabled"
+    depends_on:
+      - mcp-service
+    networks:
+      - lqm-network
+
+  task-service:
+    image: lqm-task-service:1.2
+    deploy:
+      replicas: 2
+    environment:
+      MCP_SERVER: "mcp-service"
+      SERVICE_MESH: "enabled"
+    depends_on:
+      - mcp-service
+    networks:
+      - lqm-network
+
+  mcp-service:
+    image: trae-mcp-mysql:2.1
+    ports:
+      - "8080:8080"
+    environment:
+      MYSQL_HOST: "mysql-service"
+      MYSQL_PORT: "3306"
+      MYSQL_USER: "${DB_USER}"
+      MYSQL_PASSWORD: "${DB_PASSWORD}"
+      MYSQL_DATABASE: "lqm_db"
+      MYSQL_CONFIG: /etc/mcp/mysql.conf
+      TLS_CERT: /certs/mcp.crt
+      TLS_KEY: /certs/mcp.key
+      MCP_TLS_ENABLED: "true"
+      MCP_AUDIT_LOG: "/var/log/mcp_audit.log"
+      MAX_CONNECTIONS: "50"
+    volumes:
+      - ./config/mysql.conf:/etc/mcp/mysql.conf:ro
+      - ./certs:/certs:ro
+      - mcp_audit_data:/var/log
+    secrets:
+      - db_password
+      - mcp_tls_cert
+      - mcp_tls_key
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - lqm-network
+
+  mysql-service:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASSWORD}"
+      MYSQL_DATABASE: "lqm_db"
+      MYSQL_USER: "${DB_USER}"
+      MYSQL_PASSWORD: "${DB_PASSWORD}"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "3306:3306"
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --max_connections=500
+      - --innodb_buffer_pool_size=256M
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    networks:
+      - lqm-network
+
+  redis-service:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - lqm-network
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prom_data:/prometheus
+    ports:
+      - "9090:9090"
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
+      - '--web.console.templates=/usr/share/prometheus/consoles'
+    networks:
+      - lqm-network
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: "${GRAFANA_USER}"
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_PASSWORD}"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    depends_on:
+      - prometheus
+    networks:
+      - lqm-network
+
+  alertmanager:
+    image: prom/alertmanager:latest
+    ports:
+      - "9093:9093"
+    volumes:
+      - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    networks:
+      - lqm-network
+
+volumes:
+  db_data:
+    driver: local
+    driver_opts:
+      type: none
+      device: /mnt/lqm-db
+      o: bind
+  redis_data:
+  prom_data:
+  grafana_data:
+  mcp_audit_data:
+    driver: local
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt
+  db_root_password:
+    file: ./secrets/db_root_password.txt
+  mcp_tls_cert:
+    file: ./secrets/mcp.crt
+  mcp_tls_key:
+    file: ./secrets/mcp.key
+  grafana_admin_password:
+    file: ./secrets/grafana_password.txt
+
+networks:
+  lqm-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16

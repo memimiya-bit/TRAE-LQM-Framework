@@ -1,0 +1,70 @@
+{
+  "entity_id": "core_relationships",
+  "entity_name": "核心实体关系",
+  "description": "LQM框架中各核心实体之间的关系映射",
+  "relationships": [
+    {
+      "source_entity": "服务",
+      "relation_type": "依赖",
+      "target_entity": "数据库",
+      "properties": ["读写操作", "事务管理", "连接池使用"]
+    },
+    {
+      "source_entity": "服务",
+      "relation_type": "调用",
+      "target_entity": "API",
+      "properties": ["调用频率", "响应时间", "错误率"]
+    },
+    {
+      "source_entity": "API",
+      "relation_type": "暴露",
+      "target_entity": "外部系统",
+      "properties": ["接口规范", "版本管理", "文档"]
+    },
+    {
+      "source_entity": "数据库",
+      "relation_type": "存储",
+      "target_entity": "知识图谱",
+      "properties": ["数据同步", "查询优化", "索引管理"]
+    },
+    {
+      "source_entity": "知识图谱",
+      "relation_type": "支撑",
+      "target_entity": "智能决策",
+      "properties": ["知识查询", "推荐生成", "决策支持"]
+    },
+    {
+      "source_entity": "监控系统",
+      "relation_type": "保障",
+      "target_entity": "服务稳定性",
+      "properties": ["健康检查", "性能监控", "异常检测"]
+    }
+  ],
+  "lifecycle_relationships": [
+    {
+      "phase": "设计阶段",
+      "output": "架构文档",
+      "deliverables": ["系统设计文档", "API设计文档", "数据库设计"]
+    },
+    {
+      "phase": "开发阶段",
+      "output": "代码组件",
+      "deliverables": ["服务代码", "测试代码", "配置文件"]
+    },
+    {
+      "phase": "测试阶段",
+      "output": "功能验证",
+      "deliverables": ["测试报告", "性能测试", "安全测试"]
+    },
+    {
+      "phase": "部署阶段",
+      "output": "运行环境",
+      "deliverables": ["容器镜像", "部署配置", "环境变量"]
+    },
+    {
+      "phase": "运维阶段",
+      "output": "性能优化",
+      "deliverables": ["监控数据", "优化建议", "容量规划"]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "entity_id": "ms_architecture",
+  "entity_name": "微服务架构",
+  "description": "LQM轻量级微服务框架的核心架构设计，包含服务拆分策略、服务治理机制、API网关设计和数据一致性方案",
+  "contains": [
+    {
+      "relation_type": "包含",
+      "target_entity": "service_split_strategy",
+      "target_name": "服务拆分策略"
+    },
+    {
+      "relation_type": "包含",
+      "target_entity": "service_governance",
+      "target_name": "服务治理机制"
+    },
+    {
+      "relation_type": "包含",
+      "target_entity": "api_gateway",
+      "target_name": "API网关设计"
+    },
+    {
+      "relation_type": "包含",
+      "target_entity": "data_consistency",
+      "target_name": "数据一致性方案"
+    }
+  ],
+  "properties": {
+    "architecture_style": "轻量级微服务",
+    "design_principle": "单一职责",
+    "scalability": "水平扩展",
+    "fault_tolerance": "高可用"
+  }
+}

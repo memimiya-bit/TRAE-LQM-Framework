@@ -1,0 +1,61 @@
+{
+  "entity_id": "operations_knowledge",
+  "entity_name": "运维知识体系",
+  "description": "LQM框架的运维知识体系",
+  "knowledge_areas": {
+    "故障诊断": {
+      "knowledge_sources": ["知识图谱", "监控数据", "日志分析"],
+      "techniques": ["根因分析", "故障树分析", "相关性分析"],
+      "tools": ["Prometheus", "Grafana", "ELK", "Jaeger"]
+    },
+    "性能优化": {
+      "knowledge_sources": ["历史数据", "性能指标", "调用链路"],
+      "techniques": ["瓶颈分析", "资源优化", "缓存策略"],
+      "tools": ["Profiling工具", "负载测试", "APM"]
+    },
+    "容量规划": {
+      "knowledge_sources": ["增长趋势", "业务预测", "资源使用"],
+      "techniques": ["容量建模", "弹性伸缩", "成本优化"],
+      "tools": ["CloudWatch", "Zabbix", "自定义监控"]
+    },
+    "安全审计": {
+      "knowledge_sources": ["合规标准", "安全日志", "漏洞扫描"],
+      "techniques": ["安全评估", "渗透测试", "访问控制"],
+      "tools": ["SonarQube", "OWASP ZAP", "安全扫描器"]
+    }
+  },
+  "runbooks": {
+    "common_scenarios": [
+      {
+        "scenario": "服务不可用",
+        "steps": [
+          "检查健康检查状态",
+          "查看监控告警",
+          "分析日志",
+          "定位故障节点",
+          "执行恢复操作",
+          "验证恢复结果"
+        ]
+      },
+      {
+        "scenario": "性能下降",
+        "steps": [
+          "查看性能指标",
+          "分析调用链路",
+          "定位瓶颈",
+          "执行优化操作",
+          "验证优化效果"
+        ]
+      },
+      {
+        "scenario": "数据不一致",
+        "steps": [
+          "检测数据差异",
+          "分析同步状态",
+          "执行数据修复",
+          "验证数据一致性"
+        ]
+      }
+    ]
+  }
+}

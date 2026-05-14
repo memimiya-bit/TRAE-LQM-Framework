@@ -1,0 +1,46 @@
+{
+  "entity_id": "service_governance",
+  "entity_name": "服务治理机制",
+  "description": "确保微服务系统稳定运行的一系列管理机制",
+  "contains": [
+    {
+      "relation_type": "包含",
+      "target_entity": "service_discovery",
+      "target_name": "服务发现"
+    },
+    {
+      "relation_type": "包含",
+      "target_entity": "load_balancing",
+      "target_name": "负载均衡"
+    },
+    {
+      "relation_type": "包含",
+      "target_entity": "circuit_breaker",
+      "target_name": "熔断降级"
+    },
+    {
+      "relation_type": "包含",
+      "target_entity": "rate_limiting",
+      "target_name": "限流策略"
+    }
+  ],
+  "governance_features": {
+    "service_discovery": {
+      "mechanism": "DNS/服务注册中心",
+      "implementation": "Consul/Eureka/ZooKeeper"
+    },
+    "load_balancing": {
+      "algorithms": ["轮询", "加权轮询", "最小连接数", "IP哈希"],
+      "implementation": "Nginx/HAProxy/内置负载均衡"
+    },
+    "circuit_breaker": {
+      "threshold": "连续失败次数",
+      "timeout": "熔断时间窗口",
+      "fallback": "降级策略"
+    },
+    "rate_limiting": {
+      "strategies": ["令牌桶", "漏桶", "固定窗口"],
+      "scope": ["全局", "用户", "IP"]
+    }
+  }
+}

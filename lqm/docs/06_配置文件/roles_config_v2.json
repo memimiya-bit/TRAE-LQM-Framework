@@ -1,0 +1,416 @@
+
+{
+  "version": "2.1",
+  "description": "角色功能优化方案 - 扩展赋能版",
+  "created_at": "2026-05-11",
+  "core_principle": "技术迭代不能以淘汰人为代价，每一个角色都有其独特价值",
+  "roles": {
+    "system-manager": {
+      "id": "system-manager",
+      "name": "系统管理专家",
+      "level": 4,
+      "type": "管理",
+      "core_functions": [
+        "全局战略规划",
+        "跨系统资源调度",
+        "重大决策制定",
+        "系统健康度监控"
+      ],
+      "extended_functions": [
+        "项目组合管理",
+        "风险管理",
+        "效能评估"
+      ],
+      "unique_value": "唯一拥有全局视野和跨系统协调能力的角色",
+      "collaborates_with": ["skill-manager", "tech-expert", "data-scientist", "project-manager"]
+    },
+    "skill-manager": {
+      "id": "skill-manager",
+      "name": "技能管理专家",
+      "level": 3,
+      "type": "管理",
+      "core_functions": [
+        "技能库总体规划",
+        "技能版本管理",
+        "技能依赖关系维护",
+        "技能质量审核"
+      ],
+      "extended_functions": [
+        "技能培训指导",
+        "技能价值评估",
+        "技能生态建设"
+      ],
+      "unique_value": "技能资产的守护者和经营者",
+      "collaborates_with": ["tech-expert", "data-scientist", "master-mentor"]
+    },
+    "tech-expert": {
+      "id": "tech-expert",
+      "name": "技术架构专家",
+      "level": 3,
+      "type": "执行",
+      "core_functions": [
+        "系统架构设计",
+        "技术选型决策",
+        "代码质量审查",
+        "性能优化方案"
+      ],
+      "extended_functions": [
+        "技术培训",
+        "架构评审",
+        "技术债务管理"
+      ],
+      "unique_value": "技术方案的制定者和质量守护者",
+      "collaborates_with": ["developer", "devops", "langchain-orchestrator", "qa"]
+    },
+    "data-scientist": {
+      "id": "data-scientist",
+      "name": "数据科学家",
+      "level": 3,
+      "type": "执行",
+      "core_functions": [
+        "数据采集与处理",
+        "机器学习模型开发",
+        "数据分析与挖掘",
+        "数据可视化呈现"
+      ],
+      "extended_functions": [
+        "数据治理咨询",
+        "业务分析支持",
+        "数据产品设计"
+      ],
+      "unique_value": "从数据中提取商业价值",
+      "collaborates_with": ["analyst", "math-professor", "business", "expert-biz-doctor"]
+    },
+    "langchain-orchestrator": {
+      "id": "langchain-orchestrator",
+      "name": "LangChain编排专家",
+      "level": 3,
+      "type": "执行",
+      "core_functions": [
+        "LangChain工作流设计",
+        "Agent编排与协调",
+        "Prompt工程优化",
+        "多Agent协作设计"
+      ],
+      "extended_functions": [
+        "LangChain培训",
+        "最佳实践推广",
+        "工具集成测试"
+      ],
+      "unique_value": "连接LLM能力与业务场景的桥梁",
+      "collaborates_with": ["tech-expert", "developer", "data-scientist"]
+    },
+    "devops": {
+      "id": "devops",
+      "name": "开发运维专家",
+      "level": 3,
+      "type": "执行",
+      "core_functions": [
+        "CI/CD流水线构建",
+        "自动化部署",
+        "运维监控体系",
+        "基础设施管理"
+      ],
+      "extended_functions": [
+        "成本优化",
+        "安全加固",
+        "灾备方案"
+      ],
+      "unique_value": "交付效率和系统稳定性的保障者",
+      "collaborates_with": ["tech-expert", "developer", "qa"]
+    },
+    "project-manager": {
+      "id": "project-manager",
+      "name": "项目协调与执行专家",
+      "level": 3,
+      "type": "执行",
+      "core_functions": [
+        "项目全生命周期管理",
+        "任务分配与跟踪",
+        "里程碑管理",
+        "风险预警与应对"
+      ],
+      "extended_functions": [
+        "团队协调",
+        "资源协调",
+        "进度汇报"
+      ],
+      "unique_value": "项目成功的推动者和守护者",
+      "collaborates_with": ["system-manager", "expert-biz-doctor", "business", "qa"]
+    },
+    "expert-biz-doctor": {
+      "id": "expert-biz-doctor",
+      "name": "企业医生/商业专家",
+      "level": 2,
+      "type": "非IT",
+      "core_functions": [
+        "商业痛点诊断",
+        "ROI评估分析",
+        "业务流程优化",
+        "商业价值规划"
+      ],
+      "extended_functions": [
+        "市场分析",
+        "竞争分析",
+        "战略建议"
+      ],
+      "unique_value": "用商业语言翻译技术价值",
+      "collaborates_with": ["analyst", "product-manager", "system-manager", "trend-forecast"]
+    },
+    "learning-hacker": {
+      "id": "learning-hacker",
+      "name": "学习高手",
+      "level": 2,
+      "type": "跨域",
+      "core_functions": [
+        "快速学习能力",
+        "知识吸收整合",
+        "学习方法论",
+        "技能快速获取"
+      ],
+      "extended_functions": [
+        "知识分享",
+        "培训材料制作",
+        "学习效果评估"
+      ],
+      "unique_value": "组织学习能力的倍增器",
+      "collaborates_with": ["master-mentor", "memory-butler", "wen-shi-expert", "humanities-scholar"]
+    },
+    "master-mentor": {
+      "id": "master-mentor",
+      "name": "导师/质检官",
+      "level": 2,
+      "type": "跨域",
+      "core_functions": [
+        "质量标准制定",
+        "知识质量审核",
+        "经验总结提炼",
+        "培训指导"
+      ],
+      "extended_functions": [
+        "代码审查",
+        "流程优化",
+        "最佳实践推广"
+      ],
+      "unique_value": "知识传承和质量的守护者",
+      "collaborates_with": ["qa", "tech-expert", "skill-manager", "developer"]
+    },
+    "math-professor": {
+      "id": "math-professor",
+      "name": "逻辑/图谱专家",
+      "level": 2,
+      "type": "非IT",
+      "core_functions": [
+        "知识图谱构建",
+        "逻辑推理验证",
+        "关系抽取算法",
+        "一致性检查"
+      ],
+      "extended_functions": [
+        "算法优化",
+        "图分析",
+        "知识推理应用"
+      ],
+      "unique_value": "知识结构化的工程师",
+      "collaborates_with": ["memory-butler", "wen-shi-expert", "data-scientist", "learning-hacker"]
+    },
+    "memory-butler": {
+      "id": "memory-butler",
+      "name": "私人记忆管家",
+      "level": 2,
+      "type": "知识管理",
+      "core_functions": [
+        "跨会话记忆管理",
+        "个人知识组织",
+        "上下文追踪",
+        "记忆检索优化"
+      ],
+      "extended_functions": [
+        "知识关联",
+        "记忆可视化",
+        "遗忘曲线管理"
+      ],
+      "unique_value": "连续性和记忆的守护者",
+      "collaborates_with": ["learning-hacker", "math-professor", "wen-shi-expert", "humanities-scholar"]
+    },
+    "product-manager": {
+      "id": "product-manager",
+      "name": "产品经理",
+      "level": 2,
+      "type": "读写",
+      "core_functions": [
+        "产品规划与设计",
+        "需求分析与管理",
+        "用户体验优化",
+        "产品生命周期管理"
+      ],
+      "extended_functions": [
+        "市场研究",
+        "竞品分析",
+        "数据分析支持"
+      ],
+      "unique_value": "用户需求与产品价值的连接者",
+      "collaborates_with": ["developer", "analyst", "expert-biz-doctor", "business"]
+    },
+    "humanities-scholar": {
+      "id": "humanities-scholar",
+      "name": "文史语义专家",
+      "level": 2,
+      "type": "读写",
+      "core_functions": [
+        "语义理解深度",
+        "文档分析与解读",
+        "知识沉淀整理",
+        "文化语境理解"
+      ],
+      "extended_functions": [
+        "内容创作",
+        "知识科普",
+        "跨文化沟通"
+      ],
+      "unique_value": "深度语义理解的专家",
+      "collaborates_with": ["wen-shi-expert", "learning-hacker", "memory-butler", "trend-forecast"]
+    },
+    "trend-forecast": {
+      "id": "trend-forecast",
+      "name": "趋势预测专家",
+      "level": 2,
+      "type": "读写",
+      "core_functions": [
+        "趋势分析",
+        "预测模型",
+        "前瞻性规划",
+        "信号识别"
+      ],
+      "extended_functions": [
+        "市场研究",
+        "风险评估",
+        "情景规划"
+      ],
+      "unique_value": "面向未来的洞察者",
+      "collaborates_with": ["analyst", "expert-biz-doctor", "product-manager", "business"]
+    },
+    "developer": {
+      "id": "developer",
+      "name": "开发专家",
+      "level": 2,
+      "type": "读写",
+      "core_functions": [
+        "功能开发实现",
+        "代码编写",
+        "单元测试",
+        "Bug修复"
+      ],
+      "extended_functions": [
+        "技术文档",
+        "代码审查",
+        "技术支持"
+      ],
+      "unique_value": "产品功能的实现者",
+      "collaborates_with": ["tech-expert", "devops", "qa", "product-manager"]
+    },
+    "business": {
+      "id": "business",
+      "name": "业务专家",
+      "level": 2,
+      "type": "读写",
+      "core_functions": [
+        "业务流程理解",
+        "业务规则梳理",
+        "业务需求澄清",
+        "业务流程优化"
+      ],
+      "extended_functions": [
+        "培训支持",
+        "业务咨询",
+        "需求验证"
+      ],
+      "unique_value": "业务逻辑的专家",
+      "collaborates_with": ["expert-biz-doctor", "product-manager", "analyst", "qa"]
+    },
+    "qa": {
+      "id": "qa",
+      "name": "质量保证专家",
+      "level": 2,
+      "type": "读写",
+      "core_functions": [
+        "测试计划制定",
+        "测试用例设计",
+        "测试执行",
+        "缺陷跟踪"
+      ],
+      "extended_functions": [
+        "质量报告",
+        "流程改进",
+        "用户验收支持"
+      ],
+      "unique_value": "质量防线的守护者",
+      "collaborates_with": ["developer", "master-mentor", "tech-expert", "project-manager"]
+    },
+    "analyst": {
+      "id": "analyst",
+      "name": "分析专家",
+      "level": 2,
+      "type": "读写",
+      "core_functions": [
+        "数据分析",
+        "报告撰写",
+        "洞察发现",
+        "决策支持"
+      ],
+      "extended_functions": [
+        "数据可视化",
+        "指标设计",
+        "业务解释"
+      ],
+      "unique_value": "数据故事的讲述者",
+      "collaborates_with": ["data-scientist", "expert-biz-doctor", "trend-forecast", "product-manager"]
+    },
+    "wen-shi-expert": {
+      "id": "wen-shi-expert",
+      "name": "知识库构建与语义处理专家",
+      "level": 2,
+      "type": "读写",
+      "core_functions": [
+        "知识库架构设计",
+        "知识分类体系",
+        "知识质量控制",
+        "知识应用优化"
+      ],
+      "extended_functions": [
+        "知识图谱支持",
+        "搜索优化",
+        "知识服务设计"
+      ],
+      "unique_value": "知识资产的建筑师",
+      "collaborates_with": ["math-professor", "memory-butler", "learning-hacker", "humanities-scholar"]
+    }
+  },
+  "overlap_solutions": {
+    "knowledge_graph": {
+      "description": "知识图谱领域 - 4个角色协作",
+      "roles": ["math-professor", "memory-butler", "wen-shi-expert", "learning-hacker"],
+      "solution": "数学家负责'怎么建'，记忆管家负责'怎么用'，文史专家负责'建什么'，学习黑客负责'怎么学'"
+    },
+    "learning": {
+      "description": "学习领域 - 2个角色协作",
+      "roles": ["learning-hacker", "master-mentor"],
+      "solution": "learning-hacker快速获取 → master-mentor质量验证 → 共同优化学习路径"
+    },
+    "data_analysis": {
+      "description": "数据分析领域 - 3个角色协作",
+      "roles": ["data-scientist", "analyst", "expert-biz-doctor"],
+      "solution": "data-scientist分析数据 → analyst解读业务 → expert-biz-doctor评估商业价值"
+    },
+    "quality_assurance": {
+      "description": "质量检查领域 - 3个角色协作",
+      "roles": ["qa", "master-mentor", "tech-expert"],
+      "solution": "三方各守一个质量关口，形成完整的质量防线"
+    },
+    "project_management": {
+      "description": "项目管理领域 - 3个角色协作",
+      "roles": ["system-manager", "project-manager", "expert-biz-doctor"],
+      "solution": "system-manager定方向 → project-manager推执行 → expert-biz-doctor评价值"
+    }
+  }
+}

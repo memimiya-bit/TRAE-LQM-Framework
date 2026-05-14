@@ -1,0 +1,54 @@
+{
+  "entity_id": "dynamic_update_mechanism",
+  "entity_name": "动态知识更新机制",
+  "description": "LQM框架知识图谱的动态更新流程",
+  "pipeline": [
+    {
+      "stage": "数据源",
+      "inputs": ["实时流", "批处理"],
+      "description": "从多种数据源获取原始数据"
+    },
+    {
+      "stage": "ETL管道",
+      "processes": ["数据抽取", "数据转换", "数据加载"],
+      "description": "数据抽取、转换和加载"
+    },
+    {
+      "stage": "知识抽取引擎",
+      "processes": ["实体识别", "关系抽取", "LLM处理"],
+      "description": "利用AI进行知识抽取和处理"
+    },
+    {
+      "stage": "图谱存储",
+      "storage": ["图数据库", "三元组存储"],
+      "description": "将抽取的知识存储到知识图谱"
+    },
+    {
+      "stage": "服务消费",
+      "consumers": ["API服务", "智能决策", "推荐系统"],
+      "description": "下游服务消费知识图谱数据"
+    }
+  ],
+  "update_strategies": {
+    "real_time": {
+      "trigger": "事件驱动",
+      "latency": "<1秒",
+      "适用场景": "关键业务数据"
+    },
+    "batch": {
+      "trigger": "定时任务",
+      "latency": "分钟级",
+      "适用场景": "非实时分析数据"
+    },
+    "hybrid": {
+      "trigger": "混合模式",
+      "latency": "动态调整",
+      "适用场景": "混合负载"
+    }
+  },
+  "quality_control": {
+    "validation_rules": ["数据格式校验", "业务规则校验", "一致性检查"],
+    "quality_metrics": ["准确率", "召回率", "完整性", "时效性"],
+    "error_handling": ["自动修复", "人工审核", "告警通知"]
+  }
+}

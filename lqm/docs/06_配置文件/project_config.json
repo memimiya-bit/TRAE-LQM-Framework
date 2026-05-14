@@ -1,0 +1,213 @@
+{
+  "project_name": "多Agents DAG协同工作流系统",
+  "project_description": "基于DAG的多AI角色协同工作流管理系统",
+  "version": "2.1.0",
+  
+  "stages": [
+    {
+      "id": "stage_1",
+      "name": "需求规划",
+      "description": "项目需求分析和规划阶段",
+      "duration_days": 2
+    },
+    {
+      "id": "stage_2",
+      "name": "架构设计",
+      "description": "系统架构和技术方案设计阶段",
+      "duration_days": 3
+    },
+    {
+      "id": "stage_3",
+      "name": "开发实现",
+      "description": "核心功能开发阶段",
+      "duration_days": 7
+    },
+    {
+      "id": "stage_4",
+      "name": "测试验证",
+      "description": "测试和质量验证阶段",
+      "duration_days": 3
+    },
+    {
+      "id": "stage_5",
+      "name": "部署上线",
+      "description": "部署和上线阶段",
+      "duration_days": 2
+    },
+    {
+      "id": "stage_6",
+      "name": "运营迭代",
+      "description": "运营和持续迭代阶段",
+      "duration_days": 90
+    }
+  ],
+  
+  "roles": {
+    "system-manager": {
+      "name": "系统经理",
+      "description": "负责项目整体规划和协调",
+      "responsibilities": ["项目规划", "资源协调", "决策制定"]
+    },
+    "tech-expert": {
+      "name": "技术专家",
+      "description": "负责技术架构和核心开发",
+      "responsibilities": ["架构设计", "核心开发", "技术指导"]
+    },
+    "data-scientist": {
+      "name": "数据科学家",
+      "description": "负责数据处理和分析",
+      "responsibilities": ["数据处理", "算法开发", "分析建模"]
+    },
+    "learning-hacker": {
+      "name": "学习黑客",
+      "description": "负责知识库和学习资源管理",
+      "responsibilities": ["文档处理", "知识库管理", "知识整合"]
+    },
+    "master-mentor": {
+      "name": "质量导师",
+      "description": "负责质量评估和指导",
+      "responsibilities": ["质量评估", "标准制定", "指导培训"]
+    },
+    "qa": {
+      "name": "质量工程师",
+      "description": "负责测试和质量保证",
+      "responsibilities": ["测试执行", "Bug追踪", "质量保证"]
+    }
+  },
+  
+  "quality_standards": {
+    "code_quality": {
+      "minimum_score": 80,
+      "checklist": ["代码规范", "注释完整", "测试覆盖", "性能优化"]
+    },
+    "process_quality": {
+      "minimum_score": 75,
+      "checklist": ["文档完整", "流程规范", "沟通有效", "风险可控"]
+    }
+  },
+  
+  "automation": {
+    "enabled": true,
+    "auto_start": false,
+    "auto_sync": true,
+    "notification_enabled": true
+  },
+  
+  "paths": {
+    "stage_docs": "./01_阶段文档",
+    "workflow_defs": "./02_工作流定义",
+    "skills": "./03_技能库",
+    "scripts": "./04_自动化脚本",
+    "data": "./05_数据仓库",
+    "config": "./06_配置文件",
+    "logs": "./07_日志文件",
+    "integration": "e:/软件开发/8_集成层"
+  },
+  
+  "integration": {
+    "enabled": true,
+    "target_framework": "LQM微服务框架",
+    "target_path": "e:/LQM微服务框架",
+    "integration_layer": "e:/软件开发/8_集成层",
+    
+    "output_paths": {
+      "skills": "e:/软件开发/8_集成层/skills",
+      "workflows": "e:/软件开发/8_集成层/workflows",
+      "data_pipelines": "e:/软件开发/8_集成层/data_pipelines",
+      "knowledge_graph": "e:/软件开发/8_集成层/knowledge_graph",
+      "api_specs": "e:/软件开发/8_集成层/api_specs",
+      "deployments": "e:/软件开发/8_集成层/deployments",
+      "lqm_skills": "e:/LQM微服务框架/knowledge/core_architecture",
+      "lqm_workflows": "e:/LQM微服务框架/services/adaptive_mesh",
+      "lqm_etl": "e:/LQM微服务框架/etl",
+      "lqm_knowledge": "e:/LQM微服务框架/LQM知识图谱嵌套集成方案/core",
+      "lqm_api": "e:/LQM微服务框架/api/v1",
+      "lqm_deployment": "e:/LQM微服务框架/deployment"
+    },
+    
+    "smart_routing": {
+      "enabled": true,
+      "strategy": "dynamic",
+      "rules": [
+        {
+          "source": "skill_registry",
+          "destination": "e:/软件开发/8_集成层/skills",
+          "condition": "skill.type == 'core' or skill.type == 'advanced'",
+          "sync_mode": "realtime",
+          "forward_to": "e:/LQM微服务框架/knowledge/core_architecture"
+        },
+        {
+          "source": "workflow_definitions",
+          "destination": "e:/软件开发/8_集成层/workflows",
+          "condition": "workflow.type == 'dag' or workflow.type == 'etl'",
+          "sync_mode": "batch",
+          "interval_minutes": 5,
+          "forward_to": "e:/LQM微服务框架/services/adaptive_mesh"
+        },
+        {
+          "source": "skill_execution",
+          "destination": "e:/软件开发/8_集成层/data_pipelines",
+          "condition": "execution.type == 'pipeline'",
+          "sync_mode": "realtime",
+          "forward_to": "e:/LQM微服务框架/etl"
+        },
+        {
+          "source": "knowledge_graph",
+          "destination": "e:/软件开发/8_集成层/knowledge_graph",
+          "condition": "graph.type == 'knowledge' or graph.type == 'skill'",
+          "sync_mode": "batch",
+          "interval_minutes": 30,
+          "forward_to": "e:/LQM微服务框架/LQM知识图谱嵌套集成方案/core"
+        },
+        {
+          "source": "api_definitions",
+          "destination": "e:/软件开发/8_集成层/api_specs",
+          "condition": "api.version >= '1.0'",
+          "sync_mode": "on_change",
+          "forward_to": "e:/LQM微服务框架/api/v1"
+        },
+        {
+          "source": "deploy_config",
+          "destination": "e:/软件开发/8_集成层/deployments",
+          "condition": "config.env == 'production'",
+          "sync_mode": "manual",
+          "forward_to": "e:/LQM微服务框架/deployment"
+        }
+      ]
+    },
+    
+    "data_flow": {
+      "extractors": {
+        "input_path": "e:/软件开发/04_新建项目/02_开发中项目/05_数据仓库",
+        "output_path": "e:/软件开发/8_集成层/data/extracted"
+      },
+      "transformers": {
+        "input_path": "e:/软件开发/8_集成层/data/extracted",
+        "output_path": "e:/软件开发/8_集成层/data/transformed"
+      },
+      "loaders": {
+        "input_path": "e:/软件开发/8_集成层/data/transformed",
+        "output_path": "e:/软件开发/8_集成层/data/loaded"
+      },
+      "forward_to_lqm": {
+        "input_path": "e:/软件开发/8_集成层/data/loaded",
+        "output_path": "e:/LQM微服务框架/LQM知识图谱嵌套集成方案/core"
+      }
+    },
+    
+    "version_sync": {
+      "enabled": true,
+      "strategy": "semver",
+      "auto_increment": true,
+      "changelog_path": "e:/软件开发/8_集成层/CHANGELOG.md"
+    },
+    
+    "validation": {
+      "enabled": true,
+      "schema_validation": true,
+      "data_quality_check": true,
+      "dependency_check": true,
+      "output_path": "e:/软件开发/8_集成层/tests"
+    }
+  }
+}

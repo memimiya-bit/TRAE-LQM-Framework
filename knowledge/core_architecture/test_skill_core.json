@@ -1,0 +1,7 @@
+{
+  "skill_id": "test_skill_core",
+  "skill_name": "测试核心技能",
+  "level": "core",
+  "category": "data_science",
+  "description": "测试技能"
+}

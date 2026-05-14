@@ -1,0 +1,284 @@
+{
+  "version": "1.0",
+  "description": "角色-技能映射配置 - 定义每个角色拥有和可调用的技能",
+  "last_updated": "2026-05-11",
+  "mappings": {
+    "system-manager": {
+      "name": "系统管理专家",
+      "level": 4,
+      "core_skills": [
+        "skill_coordination",
+        "skill_resource_dispatch"
+      ],
+      "extended_skills": ["*"],
+      "can_invoke_all": true,
+      "invocation_priority": 1
+    },
+    "skill-manager": {
+      "name": "技能管理专家",
+      "level": 3,
+      "core_skills": [
+        "skill_registry",
+        "skill_version_control",
+        "skill_dependency_analysis",
+        "skill_quality_audit"
+      ],
+      "extended_skills": ["skill_training"],
+      "can_invoke_all": false,
+      "invocation_priority": 2
+    },
+    "tech-expert": {
+      "name": "技术架构专家",
+      "level": 3,
+      "core_skills": [
+        "skill_arch_design",
+        "skill_tech_selection",
+        "skill_code_review",
+        "skill_performance"
+      ],
+      "extended_skills": [
+        "skill_development",
+        "skill_test_execution",
+        "skill_cicd"
+      ],
+      "can_invoke_all": false,
+      "invocation_priority": 2
+    },
+    "data-scientist": {
+      "name": "数据科学家",
+      "level": 3,
+      "core_skills": [
+        "skill_data_processing",
+        "skill_ml_model",
+        "skill_data_visualization"
+      ],
+      "extended_skills": [
+        "skill_data_analysis",
+        "skill_biz_diagnosis"
+      ],
+      "can_invoke_all": false,
+      "invocation_priority": 2
+    },
+    "langchain-orchestrator": {
+      "name": "LangChain编排专家",
+      "level": 3,
+      "core_skills": [
+        "skill_agent_orchestration",
+        "skill_prompt_engineering"
+      ],
+      "extended_skills": [
+        "skill_arch_design",
+        "skill_workflow_design"
+      ],
+      "can_invoke_all": false,
+      "invocation_priority": 2
+    },
+    "devops": {
+      "name": "开发运维专家",
+      "level": 3,
+      "core_skills": [
+        "skill_cicd",
+        "skill_infra_management"
+      ],
+      "extended_skills": [
+        "skill_monitoring",
+        "skill_security"
+      ],
+      "can_invoke_all": false,
+      "invocation_priority": 2
+    },
+    "project-manager": {
+      "name": "项目协调与执行专家",
+      "level": 3,
+      "core_skills": [
+        "skill_project_planning",
+        "skill_risk_management"
+      ],
+      "extended_skills": [
+        "skill_coordination",
+        "skill_resource_dispatch"
+      ],
+      "can_invoke_all": false,
+      "invocation_priority": 2
+    },
+    "expert-biz-doctor": {
+      "name": "企业医生/商业专家",
+      "level": 2,
+      "core_skills": [
+        "skill_biz_diagnosis",
+        "skill_roi_analysis"
+      ],
+      "extended_skills": [
+        "skill_trend_forecast",
+        "skill_biz_process"
+      ],
+      "can_invoke_all": false,
+      "invocation_priority": 3
+    },
+    "learning-hacker": {
+      "name": "学习高手",
+      "level": 2,
+      "core_skills": [
+        "skill_fast_learning"
+      ],
+      "extended_skills": [
+        "skill_knowledge_audit",
+        "skill_semantic_understanding"
+      ],
+      "can_invoke_all": false,
+      "invocation_priority": 3
+    },
+    "master-mentor": {
+      "name": "导师/质检官",
+      "level": 2,
+      "core_skills": [
+        "skill_quality_standard",
+        "skill_knowledge_audit"
+      ],
+      "extended_skills": [
+        "skill_code_review",
+        "skill_quality_audit"
+      ],
+      "can_invoke_all": false,
+      "invocation_priority": 3
+    },
+    "math-professor": {
+      "name": "逻辑/图谱专家",
+      "level": 2,
+      "core_skills": [
+        "skill_knowledge_graph",
+        "skill_logic_reasoning"
+      ],
+      "extended_skills": [
+        "skill_ml_model",
+        "skill_data_analysis"
+      ],
+      "can_invoke_all": false,
+      "invocation_priority": 3
+    },
+    "memory-butler": {
+      "name": "私人记忆管家",
+      "level": 2,
+      "core_skills": [
+        "skill_memory_management"
+      ],
+      "extended_skills": [
+        "skill_knowledge_arch",
+        "skill_semantic_understanding"
+      ],
+      "can_invoke_all": false,
+      "invocation_priority": 3
+    },
+    "product-manager": {
+      "name": "产品经理",
+      "level": 2,
+      "core_skills": [
+        "skill_product_design",
+        "skill_ux_optimization"
+      ],
+      "extended_skills": [
+        "skill_data_analysis",
+        "skill_trend_forecast"
+      ],
+      "can_invoke_all": false,
+      "invocation_priority": 3
+    },
+    "humanities-scholar": {
+      "name": "文史语义专家",
+      "level": 2,
+      "core_skills": [
+        "skill_semantic_understanding"
+      ],
+      "extended_skills": [
+        "skill_knowledge_arch",
+        "skill_fast_learning"
+      ],
+      "can_invoke_all": false,
+      "invocation_priority": 3
+    },
+    "trend-forecast": {
+      "name": "趋势预测专家",
+      "level": 2,
+      "core_skills": [
+        "skill_trend_forecast"
+      ],
+      "extended_skills": [
+        "skill_data_analysis",
+        "skill_roi_analysis"
+      ],
+      "can_invoke_all": false,
+      "invocation_priority": 3
+    },
+    "developer": {
+      "name": "开发专家",
+      "level": 2,
+      "core_skills": [
+        "skill_development"
+      ],
+      "extended_skills": [
+        "skill_code_review",
+        "skill_test_execution"
+      ],
+      "can_invoke_all": false,
+      "invocation_priority": 3
+    },
+    "business": {
+      "name": "业务专家",
+      "level": 2,
+      "core_skills": [
+        "skill_biz_process"
+      ],
+      "extended_skills": [
+        "skill_biz_diagnosis",
+        "skill_product_design"
+      ],
+      "can_invoke_all": false,
+      "invocation_priority": 3
+    },
+    "qa": {
+      "name": "质量保证专家",
+      "level": 2,
+      "core_skills": [
+        "skill_test_execution"
+      ],
+      "extended_skills": [
+        "skill_quality_standard",
+        "skill_knowledge_audit"
+      ],
+      "can_invoke_all": false,
+      "invocation_priority": 3
+    },
+    "analyst": {
+      "name": "分析专家",
+      "level": 2,
+      "core_skills": [
+        "skill_data_analysis"
+      ],
+      "extended_skills": [
+        "skill_data_visualization",
+        "skill_trend_forecast"
+      ],
+      "can_invoke_all": false,
+      "invocation_priority": 3
+    },
+    "wen-shi-expert": {
+      "name": "知识库构建与语义处理专家",
+      "level": 2,
+      "core_skills": [
+        "skill_knowledge_arch"
+      ],
+      "extended_skills": [
+        "skill_knowledge_graph",
+        "skill_semantic_understanding"
+      ],
+      "can_invoke_all": false,
+      "invocation_priority": 3
+    }
+  },
+  "statistics": {
+    "total_roles": 20,
+    "level_4_roles": 1,
+    "level_3_roles": 6,
+    "level_2_roles": 13
+  }
+}

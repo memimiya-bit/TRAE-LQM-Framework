@@ -1,0 +1,42 @@
+{
+  "entity_id": "knowledge_graph_storage",
+  "entity_name": "知识图谱存储",
+  "description": "用于存储和管理知识图谱数据的存储层",
+  "uses": [
+    {
+      "relation_type": "使用",
+      "target_entity": "graph_database",
+      "target_name": "图数据库"
+    },
+    {
+      "relation_type": "支持",
+      "target_entity": "triple_storage",
+      "target_name": "三元组存储"
+    },
+    {
+      "relation_type": "实现",
+      "target_entity": "relation_query_optimization",
+      "target_name": "关系查询优化"
+    }
+  ],
+  "storage_features": {
+    "graph_database": ["Neo4j", "JanusGraph", "ArangoDB"],
+    "triple_format": "RDF/OWL",
+    "query_language": "Cypher/Gremlin/SparQL",
+    "indexing": "图索引/全文索引",
+    "scalability": "分布式存储"
+  },
+  "entity_types": [
+    "微服务",
+    "数据库",
+    "知识图谱",
+    "API",
+    "监控指标"
+  ],
+  "relation_types": [
+    "服务-数据库",
+    "服务-API",
+    "知识-服务",
+    "监控-服务"
+  ]
+}

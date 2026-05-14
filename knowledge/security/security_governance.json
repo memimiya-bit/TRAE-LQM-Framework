@@ -1,0 +1,50 @@
+{
+  "entity_id": "security_governance",
+  "entity_name": "安全治理",
+  "description": "LQM微服务框架的安全管理体系",
+  "contains": [
+    {
+      "relation_type": "包含",
+      "target_entity": "authentication_authorization",
+      "target_name": "认证授权"
+    },
+    {
+      "relation_type": "包含",
+      "target_entity": "data_encryption",
+      "target_name": "数据加密"
+    },
+    {
+      "relation_type": "包含",
+      "target_entity": "audit_log",
+      "target_name": "审计日志"
+    }
+  ],
+  "authentication_features": {
+    "oauth2": {
+      "grant_types": ["authorization_code", "client_credentials", "password", "refresh_token"],
+      "token_type": "JWT",
+      "expiration": "可配置"
+    },
+    "rbac": {
+      "roles": ["admin", "user", "guest"],
+      "permissions": ["read", "write", "delete", "manage"],
+      "scope": "细粒度控制"
+    }
+  },
+  "encryption_features": {
+    "transport": {
+      "protocol": "HTTPS/TLS",
+      "certificate": "SSL证书"
+    },
+    "storage": {
+      "algorithm": "AES-256",
+      "key_management": "密钥轮换"
+    },
+    "compliance": ["GDPR", "ISO 27001", "SOC 2"]
+  },
+  "audit_features": {
+    "logging": ["操作日志", "访问日志", "安全日志"],
+    "retention": "90天",
+    "analysis": "异常行为检测"
+  }
+}

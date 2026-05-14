@@ -1,0 +1,38 @@
+{
+  "mcpServers": {
+    "mysql": {
+      "command": "mysql_mcp_serve",
+      "args": [],
+      "env": {
+        "MYSQL_HOST": "${DB_HOST}",
+        "MYSQL_PORT": "${DB_PORT}",
+        "MYSQL_USER": "${DB_USER}",
+        "MYSQL_PASSWORD": "${DB_PASSWORD}",
+        "MYSQL_DATABASE": "${DB_NAME}"
+      }
+    },
+    "sqlite": {
+      "command": "sqlite_mcp_serve",
+      "args": [],
+      "env": {
+        "SQLITE_PATH": "./data/example_db.sqlite"
+      }
+    }
+  },
+  "connectionPool": {
+    "maxConnections": 10,
+    "minConnections": 2,
+    "idleTimeout": 300,
+    "connectionTimeout": 10
+  },
+  "security": {
+    "enableEncryption": true,
+    "validateCertificates": true,
+    "connectionTimeout": 30
+  },
+  "logging": {
+    "enabled": true,
+    "level": "INFO",
+    "filePath": "./logs/mcp_server.log"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "entity_id": "runtime_environment",
+  "entity_name": "运行时环境",
+  "description": "LQM微服务框架的运行时环境配置",
+  "contains": [
+    {
+      "relation_type": "包含",
+      "target_entity": "container_deployment",
+      "target_name": "容器化部署"
+    },
+    {
+      "relation_type": "支持",
+      "target_entity": "dynamic_scaling",
+      "target_name": "动态扩缩容"
+    },
+    {
+      "relation_type": "提供",
+      "target_entity": "monitoring_alarm",
+      "target_name": "监控告警"
+    }
+  ],
+  "container_features": {
+    "docker": {
+      "image_management": "镜像仓库",
+      "networking": "Docker网络",
+      "volume": "数据卷管理"
+    },
+    "kubernetes": {
+      "orchestration": "Pod调度",
+      "service_discovery": "K8s Service",
+      "auto_scaling": "HPA/VPA"
+    },
+    "resource_isolation": {
+      "cpu_limits": "CPU限制",
+      "memory_limits": "内存限制",
+      "namespace": "命名空间隔离"
+    }
+  },
+  "monitoring_features": {
+    "health_check": "健康检查",
+    "performance_monitoring": "性能监控",
+    "call_tracing": "调用链路追踪",
+    "anomaly_detection": "异常检测"
+  }
+}

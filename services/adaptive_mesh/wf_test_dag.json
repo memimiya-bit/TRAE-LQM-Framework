@@ -1,0 +1,5 @@
+{
+  "workflow_id": "wf_test_dag",
+  "name": "测试DAG工作流",
+  "type": "dag"
+}
