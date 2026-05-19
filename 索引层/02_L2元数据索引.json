@@ -1,0 +1,81 @@
+{
+  "index_version": "1.0",
+  "project_name": "LQM微服务框架",
+  "generated_at": "2026-05-17T10:00:00",
+  "description": "L2元数据索引 - 基于现有skill_registry和workflow_definitions的元数据",
+
+  "skill_registry_summary": {
+    "total_skills": 24,
+    "categories": {
+      "management": ["skill_coordination", "skill_resource_dispatch"],
+      "skill_management": ["skill_registry", "skill_version_control", "skill_dependency_analysis"],
+      "business": ["skill_biz_diagnosis", "skill_biz_process", "skill_data_processing"],
+      "development": ["skill_development", "skill_test_execution", "skill_code_review"],
+      "architecture": ["skill_arch_design", "skill_system_design"]
+    }
+  },
+
+  "workflow_definitions_summary": {
+    "total_workflows": 4,
+    "workflows": {
+      "etl_iteration": {
+        "name": "ETL技能库迭代工作流",
+        "stages": 7,
+        "roles": ["system-manager", "business", "expert-biz-doctor", "tech-expert", "skill-manager", "developer", "data-scientist"]
+      },
+      "data_processing": {
+        "name": "数据处理工作流",
+        "stages": 5,
+        "roles": ["data-scientist", "developer"]
+      },
+      "service_deployment": {
+        "name": "服务部署工作流",
+        "stages": 4,
+        "roles": ["devops", "tech-expert"]
+      }
+    }
+  },
+
+  "role_skill_mapping_summary": {
+    "total_roles": 19,
+    "key_mappings": {
+      "system-manager": ["skill_coordination", "skill_resource_dispatch"],
+      "skill-manager": ["skill_registry", "skill_version_control"],
+      "tech-expert": ["skill_arch_design", "skill_system_design", "skill_code_review"],
+      "developer": ["skill_development", "skill_test_execution"],
+      "data-scientist": ["skill_biz_diagnosis", "skill_data_processing"]
+    }
+  },
+
+  "documents_with_metadata": {
+    "total": 70,
+    "by_category": {
+      "ETL技能开发": [
+        {"file": "ETL数据提取技能开发方案.md", "skills": ["skill_development"], "roles": ["developer"]},
+        {"file": "ETL数据转换技能开发方案.md", "skills": ["skill_data_processing"], "roles": ["data-scientist"]},
+        {"file": "ETL数据加载技能开发方案.md", "skills": ["skill_development"], "roles": ["developer"]},
+        {"file": "ETL数据质量技能开发方案.md", "skills": ["skill_data_processing"], "roles": ["data-scientist"]},
+        {"file": "ETL数据监控技能开发方案.md", "skills": ["skill_monitoring"], "roles": ["devops"]}
+      ],
+      "Agents协作": [
+        {"file": "多Agents_DAG协同可行性验证报告.md", "skills": ["skill_arch_design"], "roles": ["tech-expert"]},
+        {"file": "多Agents与多Skill协同迭代开发可行性验证报告.md", "skills": ["skill_coordination"], "roles": ["system-manager"]},
+        {"file": "技能与Agents协同工作方案.md", "skills": ["skill_registry"], "roles": ["skill-manager"]}
+      ],
+      "工作流管理": [
+        {"file": "DAG工作流实施指南.md", "skills": ["skill_workflow_design"], "roles": ["tech-expert"]},
+        {"file": "数据驱动工作流管理方案.md", "skills": ["skill_workflow_design"], "roles": ["project-manager"]}
+      ]
+    }
+  },
+
+  "entity_types": {
+    "总数": 15,
+    "类型列表": ["Service", "API", "Workflow", "Skill", "Role", "Agent", "Task", "DataModel", "ETLComponent", "KnowledgeGraph", "VectorStore", "GraphStore"]
+  },
+
+  "relation_types": {
+    "总数": 12,
+    "关系列表": ["depends_on", "implements", "calls", "manages", "owns", "uses", "produces", "consumes", "triggers", "monitors"]
+  }
+}

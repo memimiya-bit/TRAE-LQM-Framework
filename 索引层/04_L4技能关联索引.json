@@ -1,0 +1,73 @@
+{
+  "index_version": "1.0",
+  "project_name": "LQM微服务框架",
+  "generated_at": "2026-05-17T10:00:00",
+  "description": "L4技能关联索引 - 基于skill_registry的技能关系网络",
+
+  "skill_graph": {
+    "nodes": 24,
+    "edges": 18,
+    "description": "技能依赖关系网络"
+  },
+
+  "skill_hierarchy": {
+    "L1_核心技能": [
+      {"skill_id": "skill_coordination", "skill_name": "系统协调", "owner": "system-manager"},
+      {"skill_id": "skill_registry", "skill_name": "技能注册", "owner": "skill-manager"},
+      {"skill_id": "skill_biz_diagnosis", "skill_name": "业务诊断", "owner": "expert-biz-doctor"}
+    ],
+    "L2_管理技能": [
+      {"skill_id": "skill_resource_dispatch", "skill_name": "资源分配", "owner": "system-manager"},
+      {"skill_id": "skill_version_control", "skill_name": "版本控制", "owner": "skill-manager"},
+      {"skill_id": "skill_dependency_analysis", "skill_name": "依赖分析", "owner": "skill-manager"}
+    ],
+    "L3_业务技能": [
+      {"skill_id": "skill_biz_process", "skill_name": "业务处理", "owner": "business"},
+      {"skill_id": "skill_data_processing", "skill_name": "数据处理", "owner": "data-scientist"}
+    ],
+    "L4_技术技能": [
+      {"skill_id": "skill_development", "skill_name": "技能开发", "owner": "developer"},
+      {"skill_id": "skill_test_execution", "skill_name": "测试执行", "owner": "developer"},
+      {"skill_id": "skill_code_review", "skill_name": "代码审查", "owner": "tech-expert"},
+      {"skill_id": "skill_arch_design", "skill_name": "架构设计", "owner": "tech-expert"},
+      {"skill_id": "skill_system_design", "skill_name": "系统设计", "owner": "tech-expert"}
+    ]
+  },
+
+  "skill_dependencies": [
+    {"from": "skill_resource_dispatch", "to": "skill_coordination"},
+    {"from": "skill_version_control", "to": "skill_registry"},
+    {"from": "skill_dependency_analysis", "to": "skill_registry"},
+    {"from": "skill_development", "to": "skill_registry"},
+    {"from": "skill_test_execution", "to": "skill_development"},
+    {"from": "skill_biz_process", "to": "skill_biz_diagnosis"},
+    {"from": "skill_data_processing", "to": "skill_biz_diagnosis"}
+  ],
+
+  "role_skill_matrix": {
+    "system-manager": ["skill_coordination", "skill_resource_dispatch"],
+    "skill-manager": ["skill_registry", "skill_version_control", "skill_dependency_analysis"],
+    "tech-expert": ["skill_arch_design", "skill_system_design", "skill_code_review"],
+    "developer": ["skill_development", "skill_test_execution"],
+    "data-scientist": ["skill_biz_diagnosis", "skill_data_processing"],
+    "business": ["skill_biz_process"],
+    "expert-biz-doctor": ["skill_biz_diagnosis"],
+    "project-manager": ["skill_workflow_design"],
+    "devops": ["skill_deployment", "skill_monitoring"]
+  },
+
+  "workflow_skill_requirements": {
+    "etl_iteration": {
+      "required_skills": ["skill_biz_diagnosis", "skill_biz_process", "skill_code_review", "skill_registry", "skill_arch_design", "skill_development", "skill_data_processing", "skill_test_execution"],
+      "stage_count": 7
+    },
+    "data_processing": {
+      "required_skills": ["skill_data_processing", "skill_development"],
+      "stage_count": 5
+    },
+    "service_deployment": {
+      "required_skills": ["skill_deployment", "skill_monitoring"],
+      "stage_count": 4
+    }
+  }
+}

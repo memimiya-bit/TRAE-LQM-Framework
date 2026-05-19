@@ -1,0 +1,89 @@
+{
+  "index_master": {
+    "version": "1.0",
+    "project_name": "LQM微服务框架",
+    "path": "e:\\LQM微服务框架",
+    "generated_at": "2026-05-17T10:00:00",
+    "description": "LQM微服务框架全量索引 - 总索引入口"
+  },
+  "index_layers": [
+    {
+      "layer_id": "L1",
+      "layer_name": "层级索引",
+      "file": "01_L1层级索引.json",
+      "description": "按目录层级组织的文件清单",
+      "record_count": 197,
+      "last_updated": "2026-05-17"
+    },
+    {
+      "layer_id": "L2",
+      "layer_name": "元数据索引",
+      "file": "02_L2元数据索引.json",
+      "description": "基于skill_registry的元数据",
+      "record_count": 24,
+      "last_updated": "2026-05-17"
+    },
+    {
+      "layer_id": "L3",
+      "layer_name": "语义向量索引",
+      "file": "03_L3语义向量索引.json",
+      "description": "文档语义向量检索索引",
+      "record_count": 120,
+      "last_updated": "2026-05-17"
+    },
+    {
+      "layer_id": "L4",
+      "layer_name": "技能关联索引",
+      "file": "04_L4技能关联索引.json",
+      "description": "技能关系网络索引",
+      "record_count": 24,
+      "last_updated": "2026-05-17"
+    }
+  ],
+  "statistics": {
+    "total_files_indexed": 197,
+    "total_markdown": 70,
+    "total_json": 31,
+    "total_python": 96,
+    "total_skills": 24,
+    "total_roles": 19,
+    "total_workflows": 4,
+    "total_code_files": 104,
+    "total_documents": 71
+  },
+  "search_capabilities": {
+    "full_text_search": {
+      "enabled": true,
+      "sources": [
+        "markdown",
+        "python",
+        "json"
+      ]
+    },
+    "semantic_search": {
+      "enabled": true,
+      "method": "vector_similarity"
+    },
+    "skill_lookup": {
+      "enabled": true,
+      "by_role": true,
+      "by_category": true,
+      "by_dependency": true
+    },
+    "workflow_lookup": {
+      "enabled": true,
+      "by_stage": true,
+      "by_skill": true
+    }
+  },
+  "automation": {
+    "auto_update": true,
+    "cron_expression": "0 20 * * *",
+    "incremental_update": true,
+    "full_rebuild_day": "sunday"
+  },
+  "status": "completed",
+  "completion_date": "2026-05-17",
+  "generated_at": "2026-05-17T18:28:06",
+  "last_full_scan": "2026-05-17T18:28:06"
+}

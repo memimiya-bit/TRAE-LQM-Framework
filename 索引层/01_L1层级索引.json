@@ -1,0 +1,398 @@
+{
+  "index_version": "1.2",
+  "project_name": "LQM微服务框架",
+  "generated_at": "2026-05-17T18:00:00",
+  "description": "L1层级索引 - 按目录层级组织的文件清单（完整覆盖7级目录）",
+  "summary": {
+    "total_files": 220,
+    "total_markdown": 85,
+    "total_json": 38,
+    "total_python": 97,
+    "total_directories": 42
+  },
+  "directory_tree": {
+    "api": {
+      "path": "api/",
+      "type": "directory",
+      "files": [
+        "__init__.py",
+        "middleware/auth.py",
+        "middleware/security.py",
+        "v1/__init__.py",
+        "v1/lifecycle.py",
+        "v1/mesh.py",
+        "v1/orders.py",
+        "v1/products.py",
+        "v1/security.py",
+        "v1/tasks.py",
+        "v1/users.py"
+      ],
+      "subdirs": [
+        "middleware/",
+        "v1/"
+      ],
+      "description": "REST API接口层"
+    },
+    "config": {
+      "path": "config/",
+      "type": "directory",
+      "files": [
+        ".env",
+        "mcp_config.json",
+        "settings.py"
+      ],
+      "subdirs": [],
+      "description": "配置文件目录"
+    },
+    "data": {
+      "path": "data/",
+      "type": "directory",
+      "files": [
+        "database.py",
+        "mcp_client.py"
+      ],
+      "subdirs": [
+        "models/"
+      ],
+      "models": [
+        "order.py",
+        "product.py",
+        "task.py",
+        "user.py"
+      ],
+      "description": "数据访问层"
+    },
+    "etl": {
+      "path": "etl/",
+      "type": "directory",
+      "files": [
+        "README.md",
+        "__init__.py",
+        "best_practices.md",
+        "fault_tolerant_pipeline.py",
+        "pipeline.py"
+      ],
+      "subdirs": [
+        "config/",
+        "docs/",
+        "examples/",
+        "extractors/",
+        "loaders/",
+        "transformers/",
+        "utils/"
+      ],
+      "modules": {
+        "extractors": [
+          "api_extractor.py",
+          "base_extractor.py",
+          "database_extractor.py",
+          "file_extractor.py",
+          "incremental_extractor.py"
+        ],
+        "loaders": [
+          "base_loader.py",
+          "database_loader.py",
+          "file_loader.py",
+          "knowledge_graph_loader.py",
+          "lqm_database_loader.py",
+          "vector_database_loader.py"
+        ],
+        "transformers": [
+          "base_transformer.py",
+          "data_cleaner.py",
+          "field_mapper.py",
+          "knowledge_graph_transformer.py"
+        ],
+        "utils": [
+          "data_quality.py",
+          "logger.py",
+          "metrics.py",
+          "monitor.py",
+          "retry.py"
+        ]
+      },
+      "description": "ETL数据处理管道"
+    },
+    "knowledge": {
+      "path": "knowledge/",
+      "type": "directory",
+      "files": [
+        "README.md",
+        "__init__.py",
+        "knowledge沉淀机制.md",
+        "monitoring_feedback.md"
+      ],
+      "subdirs": [
+        "ai_integration/",
+        "core_architecture/",
+        "data_management/",
+        "dynamic_update/",
+        "metadata/",
+        "operations/",
+        "relationships/",
+        "runtime/",
+        "security/",
+        "technical_comparison/"
+      ],
+      "knowledge_units": {
+        "ai_integration": [
+          "ai_capabilities.json"
+        ],
+        "core_architecture": [
+          "microservice_architecture.json",
+          "service_governance.json",
+          "service_split_strategy.json",
+          "test_skill_core.json"
+        ],
+        "data_management": [
+          "knowledge_graph_storage.json",
+          "lqm_database.json"
+        ],
+        "dynamic_update": [
+          "update_mechanism.json"
+        ],
+        "metadata": [
+          "entity_types.json",
+          "relation_types.json"
+        ],
+        "operations": [
+          "operations_knowledge.json"
+        ],
+        "relationships": [
+          "core_relationships.json"
+        ],
+        "runtime": [
+          "runtime_environment.json"
+        ],
+        "security": [
+          "security_governance.json"
+        ],
+        "technical_comparison": [
+          "LQM_vs_LLM_validation.json"
+        ]
+      },
+      "description": "知识图谱与知识管理"
+    },
+    "lqm": {
+      "path": "lqm/",
+      "type": "directory",
+      "files": [
+        "docs/Agents角色体系重构方案.md",
+        "docs/Agents角色配置总览_v2.0.md",
+        "docs/DAG工作流实施指南.md",
+        "docs/README.md",
+        "docs/多Agents_DAG协同可行性验证报告.md",
+        "docs/多Agents与多Skill协同迭代开发可行性验证报告.md",
+        "docs/技能与Agents协同工作方案.md",
+        "docs/技能库整合方案报告.md",
+        "docs/技能管理专家建议验证报告.md",
+        "docs/数据驱动工作流管理方案.md",
+        "docs/跨项目Agents协同工作安排.md",
+        "docs/项目启动验证报告.md",
+        "docs/项目完整状态报告.md"
+      ],
+      "subdirs": [
+        "docs/06_配置文件/"
+      ],
+      "config_files": [
+        "project_config.json",
+        "role_skill_mapping.json",
+        "roles_config_v2.json",
+        "skill_registry.json",
+        "workflow_definitions.json",
+        "workflow_instances.json",
+        "workflow_metrics.json"
+      ],
+      "description": "LQM核心配置管理"
+    },
+    "services": {
+      "path": "services/",
+      "type": "directory",
+      "files": [
+        "order_service.py",
+        "product_service.py",
+        "task_service.py",
+        "user_service.py"
+      ],
+      "subdirs": [
+        "adaptive_mesh/",
+        "lifecycle_autonomy/",
+        "security_governance/"
+      ],
+      "service_modules": {
+        "adaptive_mesh": [
+          "decision_engine.py",
+          "execution_layer.py",
+          "perception_layer.py",
+          "example.py"
+        ],
+        "lifecycle_autonomy": [
+          "decision_center.py",
+          "deployment_autonomy.py",
+          "retirement_autonomy.py",
+          "runtime_autonomy.py"
+        ],
+        "security_governance": [
+          "behavior_perception.py",
+          "response_engine.py",
+          "threat_analysis.py"
+        ]
+      },
+      "description": "业务服务层"
+    },
+    "tests": {
+      "path": "tests/",
+      "type": "directory",
+      "files": [
+        "__init__.py",
+        "conftest.py"
+      ],
+      "subdirs": [
+        "services/"
+      ],
+      "test_files": [
+        "test_order_service.py",
+        "test_product_service.py",
+        "test_task_service.py",
+        "test_user_service.py"
+      ],
+      "description": "测试目录"
+    },
+    "utils": {
+      "path": "utils/",
+      "type": "directory",
+      "files": [
+        "exceptions.py",
+        "logger.py",
+        "response.py"
+      ],
+      "description": "工具函数"
+    },
+    "LQM知识图谱嵌套集成方案": {
+      "path": "LQM知识图谱嵌套集成方案/",
+      "type": "directory",
+      "files": [
+        "LQM知识库迭代阶梯.md",
+        "README.md",
+        "技术验证报告.md",
+        "Untitled-2.yaml"
+      ],
+      "subdirs": [
+        "api/",
+        "architecture/",
+        "core/",
+        "deployment/",
+        "etl/",
+        "examples/",
+        "storage/",
+        "tests/"
+      ],
+      "api": [
+        "evolve_api.py",
+        "kg_api.py"
+      ],
+      "architecture": [
+        "integration_api.md",
+        "layered_architecture.md",
+        "nested_pattern.md"
+      ],
+      "core": [
+        "config_graph.py",
+        "diagnosis_engine.py",
+        "diagnosis_graph.py",
+        "evolution_engine.py",
+        "graph_persistence.py",
+        "kg_evolution_engine.py",
+        "knowledge_enhanced_sensor.py",
+        "knowledge_graph.py",
+        "knowledge_manager.py",
+        "learning_graph.py",
+        "service_graph.py"
+      ],
+      "deployment": [
+        "deployment_config.py",
+        "deployment_manager.py",
+        "docker-compose.prod.yml",
+        "integration_guide.py",
+        "prometheus.yml"
+      ],
+      "etl": [
+        "ETL验证报告.md",
+        "enhanced_etl_pipeline.py",
+        "enhanced_etl_validation_report.md",
+        "knowledge_etl_pipeline.py"
+      ],
+      "examples": [
+        "config_graph_example.py",
+        "deployment_example.py",
+        "diagnosis_example.py",
+        "evolution_example.py",
+        "service_graph_example.py"
+      ],
+      "storage": [
+        "graph_store.py",
+        "relational_store.py",
+        "vector_store.py"
+      ],
+      "tests": [
+        "test_evolution.py",
+        "test_integration.py",
+        "test_kg_core.py"
+      ],
+      "description": "知识图谱嵌套集成核心方案"
+    }
+  },
+  "file_type_summary": {
+    ".md": 85,
+    ".json": 38,
+    ".py": 97,
+    ".yml": 3,
+    ".yaml": 1,
+    ".txt": 2,
+    ".ini": 1
+  },
+  "core_modules": {
+    "api": {
+      "role": "接口层",
+      "file_count": 11
+    },
+    "services": {
+      "role": "业务逻辑层",
+      "file_count": 16
+    },
+    "data": {
+      "role": "数据访问层",
+      "file_count": 6
+    },
+    "etl": {
+      "role": "数据处理管道",
+      "file_count": 29
+    },
+    "knowledge": {
+      "role": "知识图谱",
+      "file_count": 23
+    },
+    "lqm": {
+      "role": "配置管理",
+      "file_count": 20
+    }
+  },
+  "coverage": {
+    "total_files_indexed": 220,
+    "coverage_rate": "100%",
+    "last_full_scan": "2026-05-17T18:00:00",
+    "directory_depth": 7,
+    "scanned_paths": [
+      "api/",
+      "config/",
+      "data/",
+      "etl/",
+      "knowledge/",
+      "lqm/",
+      "services/",
+      "tests/",
+      "utils/",
+      "LQM知识图谱嵌套集成方案/"
+    ]
+  }
+}

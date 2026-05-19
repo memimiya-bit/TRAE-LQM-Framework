@@ -1,0 +1,70 @@
+{
+  "project_name": "LQM微服务框架",
+  "path": "e:\\LQM微服务框架",
+  "document_count": 59,
+  "complexity": "低",
+  "recommended_index_type": "层级索引 + 语义索引混合",
+  "description": "Python微服务框架，包含API服务、ETL技能库、知识图谱等模块",
+
+  "directory_structure": {
+    "core_modules": ["api/", "services/", "etl/", "knowledge/", "lqm/"],
+    "docs": ["etl/docs/", "lqm/docs/"],
+    "tests": ["tests/", "services/"]
+  },
+
+  "index_layers": [
+    {
+      "layer_name": "L1_层级索引",
+      "type": "hierarchical",
+      "description": "按目录层级组织的文件清单索引",
+      "output_file": "索引层/01_L1层级索引.json",
+      "auto_update": true,
+      "trigger": "on_file_change"
+    },
+    {
+      "layer_name": "L2_元数据索引",
+      "type": "metadata",
+      "description": "提取文档元数据：标题、创建时间、标签、角色关联",
+      "output_file": "索引层/02_L2元数据索引.json",
+      "metadata_fields": ["title", "created_at", "modified_at", "tags", "roles", "skills"],
+      "source_files": ["skill_registry.json", "role_skill_mapping.json", "workflow_definitions.json"]
+    },
+    {
+      "layer_name": "L3_语义向量索引",
+      "type": "semantic_vector",
+      "description": "基于语义向量的全文检索索引",
+      "output_file": "索引层/03_L3语义向量索引.json",
+      "embedding_model": "text-embedding-ada-002",
+      "chunk_size": 512,
+      "overlap": 50
+    },
+    {
+      "layer_name": "L4_技能关联索引",
+      "type": "skill_graph",
+      "description": "基于skill_registry的技能关系网络索引",
+      "output_file": "索引层/04_L4技能关联索引.json",
+      "source_config": "lqm/docs/06_配置文件/skill_registry.json"
+    }
+  ],
+
+  "automation": {
+    "cron_expression": "0 20 * * *",
+    "full_rebuild_day": "sunday",
+    "incremental_update": true
+  },
+
+  "indexing_scripts": {
+    "main_script": "索引脚本/lqm_index_builder.py",
+    "hierarchy_extractor": "索引脚本/extract_hierarchy.py",
+    "metadata_extractor": "索引脚本/extract_metadata.py",
+    "vector_indexer": "索引脚本/build_vector_index.py"
+  },
+
+  "search_capabilities": {
+    "full_text_search": true,
+    "semantic_search": true,
+    "filter_by_module": true,
+    "filter_by_role": true,
+    "filter_by_skill": true
+  }
+}

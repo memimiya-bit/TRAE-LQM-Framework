@@ -1,0 +1,59 @@
+{
+  "index_version": "1.0",
+  "project_name": "LQM微服务框架",
+  "generated_at": "2026-05-17T10:00:00",
+  "description": "L3语义向量索引 - 文档语义向量检索索引（简化版）",
+
+  "semantic_chunks": {
+    "total_chunks": 120,
+    "chunk_size": 512,
+    "overlap": 50
+  },
+
+  "document_embeddings": {
+    "etl_pipeline": {
+      "path": "etl/pipeline.py",
+      "chunk_count": 5,
+      "summary": "ETL主管道实现，支持故障容忍和数据质量监控",
+      "tags": ["etl", "pipeline", "data-processing"]
+    },
+    "knowledge_graph": {
+      "path": "LQM知识图谱嵌套集成方案/core/knowledge_graph.py",
+      "chunk_count": 8,
+      "summary": "知识图谱核心实现，支持动态更新和演化学习",
+      "tags": ["knowledge-graph", "ai", "evolution"]
+    },
+    "service_mesh": {
+      "path": "services/adaptive_mesh/decision_engine.py",
+      "chunk_count": 4,
+      "summary": "自适应服务网格决策引擎",
+      "tags": ["service-mesh", "adaptive", "decision"]
+    },
+    "skill_registry": {
+      "path": "lqm/docs/06_配置文件/skill_registry.json",
+      "chunk_count": 3,
+      "summary": "技能注册表，定义24个技能的元数据和依赖关系",
+      "tags": ["skill", "registry", "metadata"]
+    },
+    "workflow_definition": {
+      "path": "lqm/docs/06_配置文件/workflow_definitions.json",
+      "chunk_count": 4,
+      "summary": "工作流定义，包含ETL迭代、数据处理、服务部署等工作流",
+      "tags": ["workflow", "dag", "orchestration"]
+    }
+  },
+
+  "semantic_search_topics": {
+    "etl相关": ["数据提取", "数据转换", "数据加载", "数据质量", "数据监控"],
+    "知识图谱相关": ["图谱构建", "知识推理", "实体关系", "向量存储"],
+    "服务治理相关": ["服务网格", "自适应决策", "生命周期管理", "安全治理"],
+    "Agents协作相关": ["多Agents协同", "DAG工作流", "技能编排", "角色映射"]
+  },
+
+  "vector_index_config": {
+    "embedding_model": "text-embedding-ada-002",
+    "dimensions": 1536,
+    "index_type": "hnsw",
+    "metric": "cosine"
+  }
+}
